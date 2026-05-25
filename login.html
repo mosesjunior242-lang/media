@@ -1,0 +1,701 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vyra Social Login</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --primary:#833AB4;
+    --secondary:#FD1D1D;
+    --third:#FCAF45;
+    --dark:#0b101a;
+    --glass:rgba(15,20,35,.65);
+    --text:#ffffff;
+    --muted:#b7bfd1;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#000;
+    position:relative;
+}
+
+/* BACKGROUND IMAGE */
+
+.background{
+    position:absolute;
+    inset:0;
+    background:
+    linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.6)),
+    url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1974&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    transform:scale(1.05);
+}
+
+/* LIGHT EFFECTS */
+
+.glow{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(100px);
+    opacity:.45;
+    animation:float 10s ease-in-out infinite;
+}
+
+.glow.one{
+    width:350px;
+    height:350px;
+    background:#833AB4;
+    top:-100px;
+    left:-100px;
+}
+
+.glow.two{
+    width:300px;
+    height:300px;
+    background:#FD1D1D;
+    bottom:-80px;
+    right:-80px;
+}
+
+.glow.three{
+    width:250px;
+    height:250px;
+    background:#00d4ff;
+    top:40%;
+    left:55%;
+}
+
+@keyframes float{
+    0%{
+        transform:translate(0,0);
+    }
+
+    50%{
+        transform:translate(25px,-20px);
+    }
+
+    100%{
+        transform:translate(0,0);
+    }
+}
+
+/* MAIN LOGIN CARD */
+
+.login-container{
+    width:100%;
+    max-width:430px;
+    padding:45px 35px;
+
+    position:relative;
+    z-index:5;
+
+    background:var(--glass);
+
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+
+    border-radius:30px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    box-shadow:
+    0 25px 80px rgba(0,0,0,.55),
+    inset 0 1px 0 rgba(255,255,255,.08);
+
+    overflow:hidden;
+}
+
+.login-container::before{
+    content:'';
+
+    position:absolute;
+    top:0;
+    left:0;
+
+    width:100%;
+    height:5px;
+
+    background:linear-gradient(
+    90deg,
+    #833AB4,
+    #FD1D1D,
+    #FCAF45,
+    #00d4ff
+    );
+
+    background-size:300%;
+
+    animation:moveGradient 6s linear infinite;
+}
+
+@keyframes moveGradient{
+
+    0%{
+        background-position:0%;
+    }
+
+    100%{
+        background-position:300%;
+    }
+}
+
+.brand{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.brand h1{
+    font-size:3rem;
+    font-weight:800;
+
+    background:linear-gradient(135deg,#fff,#d4d9e8);
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    margin-bottom:10px;
+}
+
+.brand p{
+    color:var(--muted);
+    line-height:1.6;
+}
+
+.form-group{
+    margin-bottom:22px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:10px;
+    color:#fff;
+    font-weight:600;
+    font-size:.95rem;
+}
+
+.input-box{
+    position:relative;
+}
+
+.input-box input{
+    width:100%;
+
+    padding:17px 18px;
+
+    border:none;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.08);
+
+    color:white;
+
+    font-size:1rem;
+
+    transition:.35s ease;
+}
+
+.input-box input::placeholder{
+    color:#b6bfd4;
+}
+
+.input-box input:focus{
+    outline:none;
+
+    background:rgba(255,255,255,.12);
+
+    box-shadow:
+    0 0 0 4px rgba(131,58,180,.18),
+    0 0 30px rgba(253,29,29,.15);
+}
+
+.options{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:28px;
+}
+
+.remember{
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    color:var(--muted);
+    font-size:.92rem;
+}
+
+.remember input{
+    accent-color:#833AB4;
+}
+
+.options a{
+    color:#fff;
+    text-decoration:none;
+    font-size:.92rem;
+}
+
+.options a:hover{
+    text-decoration:underline;
+}
+
+.login-btn{
+    width:100%;
+
+    padding:17px;
+
+    border:none;
+
+    border-radius:20px;
+
+    cursor:pointer;
+
+    font-size:1rem;
+    font-weight:700;
+
+    color:white;
+
+    background:linear-gradient(
+    135deg,
+    #833AB4,
+    #FD1D1D,
+    #FCAF45
+    );
+
+    background-size:250%;
+
+    box-shadow:
+    0 15px 40px rgba(131,58,180,.35),
+    0 0 35px rgba(253,29,29,.25);
+
+    transition:.35s ease;
+
+    animation:gradientFlow 6s linear infinite;
+
+    position:relative;
+    overflow:hidden;
+}
+
+.login-btn::before{
+    content:'';
+
+    position:absolute;
+    top:0;
+    left:-120%;
+
+    width:100%;
+    height:100%;
+
+    background:linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.35),
+    transparent
+    );
+
+    transition:.7s;
+}
+
+.login-btn:hover::before{
+    left:120%;
+}
+
+.login-btn:hover{
+    transform:translateY(-4px) scale(1.01);
+}
+
+@keyframes gradientFlow{
+
+    0%{
+        background-position:0%;
+    }
+
+    100%{
+        background-position:250%;
+    }
+}
+
+.divider{
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+    margin:28px 0;
+
+    color:var(--muted);
+    font-size:.82rem;
+}
+
+.divider::before,
+.divider::after{
+    content:'';
+    flex:1;
+    height:1px;
+    background:rgba(255,255,255,.08);
+}
+
+.socials{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+}
+
+.social-btn{
+    padding:15px;
+
+    border-radius:18px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    background:rgba(255,255,255,.08);
+
+    color:white;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    transition:.3s ease;
+}
+
+.social-btn:hover{
+    background:rgba(255,255,255,.14);
+    transform:translateY(-3px);
+}
+
+.bottom{
+    text-align:center;
+    margin-top:28px;
+
+    color:var(--muted);
+}
+
+.bottom a{
+    color:#fff;
+    font-weight:600;
+    text-decoration:none;
+}
+
+.bottom a:hover{
+    text-decoration:underline;
+}
+
+/* LIVE CHAT BUBBLES */
+
+.chat-bubble{
+    position:absolute;
+
+    padding:12px 16px;
+
+    border-radius:20px;
+
+    background:rgba(255,255,255,.08);
+
+    color:white;
+
+    font-size:.9rem;
+
+    backdrop-filter:blur(10px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    animation:floatBubble 8s infinite ease-in-out;
+}
+
+.chat1{
+    top:12%;
+    left:8%;
+}
+
+.chat2{
+    bottom:18%;
+    right:8%;
+    animation-delay:2s;
+}
+
+.chat3{
+    top:65%;
+    left:12%;
+    animation-delay:4s;
+}
+
+@keyframes floatBubble{
+
+    0%,100%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-18px);
+    }
+}
+
+/* NOTIFICATION */
+
+.toast{
+    position:fixed;
+
+    top:30px;
+    right:30px;
+
+    padding:18px 24px;
+
+    border-radius:18px;
+
+    background:rgba(0,0,0,.7);
+
+    color:white;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:blur(15px);
+
+    transform:translateX(130%);
+
+    transition:.5s ease;
+
+    z-index:9999;
+}
+
+.toast.show{
+    transform:translateX(0);
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+    body{
+        padding:20px;
+    }
+
+    .login-container{
+        padding:35px 25px;
+    }
+
+    .socials{
+        grid-template-columns:1fr;
+    }
+
+    .brand h1{
+        font-size:2.4rem;
+    }
+
+    .chat-bubble{
+        display:none;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div class="background"></div>
+
+<div class="glow one"></div>
+<div class="glow two"></div>
+<div class="glow three"></div>
+
+<div class="chat-bubble chat1">
+💬 New message from Sarah
+</div>
+
+<div class="chat-bubble chat2">
+🔥 12K people liked your post
+</div>
+
+<div class="chat-bubble chat3">
+📸 Trending reels updated
+</div>
+
+<div class="login-container">
+
+    <div class="brand">
+
+        <h1>VYRA</h1>
+
+        <p>
+            Connect with friends, chat instantly,
+            share stories, and discover trending moments.
+        </p>
+
+    </div>
+
+    <form id="loginForm">
+
+        <div class="form-group">
+
+            <label>Email or Username</label>
+
+            <div class="input-box">
+                <input
+                type="text"
+                id="email"
+                placeholder="Enter your email or username"
+                required>
+            </div>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Password</label>
+
+            <div class="input-box">
+                <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required>
+            </div>
+
+        </div>
+
+        <div class="options">
+
+            <label class="remember">
+                <input type="checkbox">
+                Remember me
+            </label>
+
+            <a href="#">
+                Forgot Password?
+            </a>
+
+        </div>
+
+        <button class="login-btn" id="loginBtn">
+            Log In
+        </button>
+
+    </form>
+
+    <div class="divider">
+        OR CONTINUE WITH
+    </div>
+
+    <div class="socials">
+
+        <button class="social-btn" onclick="socialLogin('Google')">
+            Continue with Google
+        </button>
+
+        <button class="social-btn" onclick="socialLogin('Apple')">
+            Continue with Apple
+        </button>
+
+    </div>
+
+    <div class="bottom">
+
+        Don’t have an account?
+
+        <a href="#">
+            Sign Up
+        </a>
+
+    </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+const form = document.getElementById('loginForm');
+const btn = document.getElementById('loginBtn');
+const toast = document.getElementById('toast');
+
+form.addEventListener('submit', function(e){
+
+    e.preventDefault();
+
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+
+    if(email === '' || password === ''){
+
+        showToast('Please fill in all fields');
+        return;
+    }
+
+    btn.innerHTML = 'Logging in...';
+    btn.style.opacity = '.85';
+
+    setTimeout(() => {
+
+        btn.innerHTML = 'Syncing account...';
+
+    },1200);
+
+setTimeout(() => {
+
+        // Mark user as logged in (demo-only)
+        try {
+            localStorage.setItem('vyra_logged_in', 'true');
+        } catch (e) {}
+
+        btn.innerHTML = 'Welcome Back ✓';
+
+        showToast(`Welcome back ${email} 🚀`);
+
+        setTimeout(() => {
+
+            btn.innerHTML = 'Log In';
+            btn.style.opacity = '1';
+
+            // Redirect to home/feed page after successful login
+            window.location.href = 'hm.html';
+
+        },2500);
+
+    },2500);
+
+});
+
+function socialLogin(platform){
+
+    showToast(`${platform} login initialized`);
+
+}
+
+function showToast(message){
+
+    toast.innerHTML = message;
+
+    toast.classList.add('show');
+
+    setTimeout(() => {
+
+        toast.classList.remove('show');
+
+    },3000);
+}
+
+</script>
+
+</body>
+</html>
+```

@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>VYRA Social | Home</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#050507;
+    color:white;
+    font-family:'Manrope',sans-serif;
+    overflow-x:hidden;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar{
+    width:6px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#7c3aed;
+    border-radius:20px;
+}
+
+/* BACKGROUND LIGHTS */
+
+.bg-light{
+    position:fixed;
+    border-radius:50%;
+    filter:blur(120px);
+    z-index:-1;
+    animation:float 10s infinite ease-in-out;
+}
+
+.bg-light.one{
+    width:500px;
+    height:500px;
+    background:rgba(217,70,239,.18);
+    top:-150px;
+    left:-100px;
+}
+
+.bg-light.two{
+    width:450px;
+    height:450px;
+    background:rgba(59,130,246,.18);
+    right:-100px;
+    bottom:-120px;
+}
+
+.bg-light.three{
+    width:350px;
+    height:350px;
+    background:rgba(34,211,238,.12);
+    top:40%;
+    left:45%;
+}
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-30px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+/* HEADER */
+
+.glass{
+    background:rgba(255,255,255,.03);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,.06);
+}
+
+/* STORIES */
+
+.story-ring{
+    background:linear-gradient(
+    135deg,
+    #d946ef,
+    #7c3aed,
+    #06b6d4
+    );
+    padding:2px;
+}
+
+.story:hover{
+    transform:translateY(-5px);
+}
+
+/* POSTS */
+
+.post-card{
+    transition:.4s ease;
+}
+
+.post-card:hover{
+    transform:translateY(-5px);
+    border-color:rgba(255,255,255,.12);
+}
+
+.post-image{
+    transition:1s ease;
+}
+
+.post-image:hover{
+    transform:scale(1.03);
+}
+
+/* NAVIGATION */
+
+.nav-btn{
+    width:52px;
+    height:52px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:50%;
+
+    color:#d1d5db;
+
+    background:rgba(255,255,255,.05);
+
+    transition:.3s ease;
+
+    font-size:18px;
+}
+
+.nav-btn:hover{
+    background:linear-gradient(
+    135deg,
+    #d946ef,
+    #7c3aed
+    );
+
+    transform:translateY(-5px);
+
+    color:white;
+
+    box-shadow:
+    0 0 25px rgba(217,70,239,.45);
+}
+
+.nav-btn.active{
+    background:linear-gradient(
+    135deg,
+    #d946ef,
+    #7c3aed
+    );
+
+    color:white;
+
+    box-shadow:
+    0 0 25px rgba(217,70,239,.45);
+}
+
+/* ONLINE STATUS */
+
+.online{
+    width:12px;
+    height:12px;
+
+    background:#22c55e;
+
+    border-radius:50%;
+
+    border:2px solid #050507;
+
+    position:absolute;
+    bottom:2px;
+    right:2px;
+
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+
+    0%{
+        box-shadow:0 0 0 0 rgba(34,197,94,.7);
+    }
+
+    70%{
+        box-shadow:0 0 0 10px rgba(34,197,94,0);
+    }
+
+    100%{
+        box-shadow:0 0 0 0 rgba(34,197,94,0);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .hide-mobile{
+        display:none;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND LIGHTS -->
+
+<div class="bg-light one"></div>
+<div class="bg-light two"></div>
+<div class="bg-light three"></div>
+
+<!-- HEADER -->
+
+<header class="fixed top-0 left-0 w-full z-50 glass">
+
+<div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+
+<div class="flex items-center gap-10">
+
+<h1 class="font-black text-3xl tracking-tight bg-gradient-to-r from-fuchsia-500 via-purple-400 to-cyan-400 text-transparent bg-clip-text" style="font-family:'Orbitron',sans-serif;">
+VYRA
+</h1>
+
+<div class="hide-mobile relative">
+
+<input
+type="text"
+placeholder="Search creators, posts, trends..."
+class="w-[320px] h-11 rounded-full bg-white/5 border border-white/10 px-5 outline-none focus:border-fuchsia-500 text-sm"
+/>
+
+</div>
+
+</div>
+
+<div class="flex items-center gap-4">
+
+<div class="text-right hide-mobile">
+
+<p class="font-bold text-sm">
+Moses Junior
+</p>
+
+<p class="text-xs text-gray-400">
+@visionary_dev
+</p>
+
+</div>
+
+<div class="relative">
+
+<img
+src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=150&auto=format&fit=crop"
+class="w-12 h-12 rounded-full object-cover"
+/>
+
+<div class="online"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</header>
+
+<!-- MAIN -->
+
+<main class="max-w-7xl mx-auto pt-28 pb-32 px-4 grid lg:grid-cols-[1fr_350px] gap-8">
+
+<!-- FEED -->
+
+<section class="space-y-6">
+
+<!-- STORIES -->
+
+<div class="glass rounded-3xl p-5 overflow-x-auto flex gap-5">
+
+<!-- ADD STORY -->
+
+<div class="story min-w-[75px] flex flex-col items-center cursor-pointer transition">
+
+<div class="w-[68px] h-[68px] rounded-full border border-dashed border-gray-500 flex items-center justify-center mb-2">
+
+<span class="text-2xl">
++
+</span>
+
+</div>
+
+<p class="text-xs text-gray-400">
+Add Story
+</p>
+
+</div>
+
+<!-- STORIES -->
+
+<div class="story min-w-[75px] flex flex-col items-center cursor-pointer transition">
+
+<div class="story-ring rounded-full mb-2">
+
+<img
+src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&auto=format&fit=crop"
+class="w-[68px] h-[68px] rounded-full object-cover border-2 border-black"
+/>
+
+</div>
+
+<p class="text-xs">
+Zuri
+</p>
+
+</div>
+
+<div class="story min-w-[75px] flex flex-col items-center cursor-pointer transition">
+
+<div class="story-ring rounded-full mb-2">
+
+<img
+src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=150&auto=format&fit=crop"
+class="w-[68px] h-[68px] rounded-full object-cover border-2 border-black"
+/>
+
+</div>
+
+<p class="text-xs">
+Alex
+</p>
+
+</div>
+
+<div class="story min-w-[75px] flex flex-col items-center cursor-pointer transition">
+
+<div class="story-ring rounded-full mb-2">
+
+<img
+src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=150&auto=format&fit=crop"
+class="w-[68px] h-[68px] rounded-full object-cover border-2 border-black"
+/>
+
+</div>
+
+<p class="text-xs">
+Aura
+</p>
+
+</div>
+
+</div>
+
+<!-- CREATE POST -->
+
+<div class="glass rounded-3xl p-5">
+
+<div class="flex gap-4">
+
+<img
+src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=150&auto=format&fit=crop"
+class="w-12 h-12 rounded-full object-cover"
+/>
+
+<div class="flex-1">
+
+<textarea
+placeholder="What's happening today?"
+class="w-full bg-transparent outline-none resize-none h-24 text-white placeholder-gray-500"
+></textarea>
+
+<div class="flex justify-between items-center pt-4 border-t border-white/5">
+
+<div class="flex gap-4 text-sm text-gray-400">
+
+<span>📸 Media</span>
+<span>🎥 Video</span>
+<span>✨ AI</span>
+
+</div>
+
+<button class="px-6 py-2 rounded-full bg-gradient-to-r from-fuchsia-500 to-purple-600 font-bold hover:opacity-90 transition">
+Post
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- POST 1 -->
+
+<div class="post-card glass rounded-3xl overflow-hidden">
+
+<div class="p-5 flex items-center justify-between">
+
+<div class="flex items-center gap-3">
+
+<div class="relative">
+
+<img
+src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&auto=format&fit=crop"
+class="w-12 h-12 rounded-full object-cover"
+/>
+
+<div class="online"></div>
+
+</div>
+
+<div>
+
+<h3 class="font-bold">
+Zuri Design
+</h3>
+
+<p class="text-xs text-gray-500">
+@zuri.design • 2h ago
+</p>
+
+</div>
+
+</div>
+
+<button class="text-gray-400">
+•••
+</button>
+
+</div>
+
+<div class="px-5 pb-5 text-gray-200 leading-relaxed">
+
+Exploring futuristic social experiences with immersive glass UI aesthetics ✨
+
+</div>
+
+<img
+src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop"
+class="post-image w-full max-h-[520px] object-cover"
+/>
+
+<div class="p-5 flex items-center gap-6">
+
+<button class="font-bold text-fuchsia-500">
+💖 12.4K
+</button>
+
+<button class="font-bold text-gray-400">
+💬 842
+</button>
+
+<button class="font-bold text-gray-400">
+🚀 Share
+</button>
+
+</div>
+
+</div>
+
+<!-- VIDEO POST -->
+
+<div class="post-card glass rounded-3xl overflow-hidden">
+
+<div class="p-5 flex items-center justify-between">
+
+<div class="flex items-center gap-3">
+
+<div class="relative">
+
+<img
+src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=150&auto=format&fit=crop"
+class="w-12 h-12 rounded-full object-cover"
+/>
+
+<div class="online"></div>
+
+</div>
+
+<div>
+
+<h3 class="font-bold">
+Neon Motion
+</h3>
+
+<p class="text-xs text-gray-500">
+@neonmotion • 1h ago
+</p>
+
+</div>
+
+</div>
+
+<button class="text-gray-400">
+•••
+</button>
+
+</div>
+
+<div class="px-5 pb-5 text-gray-200">
+
+Late night cinematic visuals from downtown Seoul 🌆
+
+</div>
+
+<video
+controls
+autoplay
+muted
+loop
+class="w-full max-h-[520px] object-cover"
+>
+
+<source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+
+</video>
+
+<div class="p-5 flex items-center gap-6">
+
+<button class="font-bold text-fuchsia-500">
+💖 8.3K
+</button>
+
+<button class="font-bold text-gray-400">
+💬 524
+</button>
+
+<button class="font-bold text-gray-400">
+🚀 Share
+</button>
+
+</div>
+
+</div>
+
+<!-- POST 3 -->
+
+<div class="post-card glass rounded-3xl overflow-hidden">
+
+<div class="p-5 flex items-center justify-between">
+
+<div class="flex items-center gap-3">
+
+<div class="relative">
+
+<img
+src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=150&auto=format&fit=crop"
+class="w-12 h-12 rounded-full object-cover"
+/>
+
+<div class="online"></div>
+
+</div>
+
+<div>
+
+<h3 class="font-bold">
+Aura Aesthet
+</h3>
+
+<p class="text-xs text-gray-500">
+@aura.visuals • 4h ago
+</p>
+
+</div>
+
+</div>
+
+<button class="text-gray-400">
+•••
+</button>
+
+</div>
+
+<div class="px-5 pb-5 text-gray-200">
+
+Minimal cyberpunk architecture mixed with AI generated lighting.
+
+</div>
+
+<img
+src="https://images.unsplash.com/photo-1540959733332-eab4deceeaf7?q=80&w=1200&auto=format&fit=crop"
+class="post-image w-full max-h-[520px] object-cover"
+/>
+
+<div class="p-5 flex items-center gap-6">
+
+<button class="font-bold text-fuchsia-500">
+💖 21.1K
+</button>
+
+<button class="font-bold text-gray-400">
+💬 1.2K
+</button>
+
+<button class="font-bold text-gray-400">
+🚀 Share
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SIDEBAR -->
+
+<aside class="space-y-6 hidden lg:block">
+
+<!-- TRENDS -->
+
+<div class="glass rounded-3xl p-6">
+
+<h2 class="font-bold mb-5 text-gray-300">
+Trending
+</h2>
+
+<div class="space-y-4">
+
+<div>
+<p class="font-bold text-fuchsia-400">
+#Cyberpunk
+</p>
+<p class="text-xs text-gray-500">
+42.1K Posts
+</p>
+</div>
+
+<div>
+<p class="font-bold text-cyan-400">
+#AIArt
+</p>
+<p class="text-xs text-gray-500">
+28.4K Posts
+</p>
+</div>
+
+<div>
+<p class="font-bold text-purple-400">
+#TokyoLife
+</p>
+<p class="text-xs text-gray-500">
+12.8K Posts
+</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- CREATORS -->
+
+<div class="glass rounded-3xl p-6">
+
+<h2 class="font-bold mb-5 text-gray-300">
+Suggested Creators
+</h2>
+
+<div class="space-y-5">
+
+<div class="flex items-center justify-between">
+
+<div class="flex items-center gap-3">
+
+<img
+src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150&auto=format&fit=crop"
+class="w-12 h-12 rounded-full object-cover"
+/>
+
+<div>
+
+<p class="font-bold text-sm">
+Sora Tanaka
+</p>
+
+<p class="text-xs text-gray-500">
+@sora_pixels
+</p>
+
+</div>
+
+</div>
+
+<button class="px-4 py-2 rounded-full bg-purple-600 text-sm font-bold hover:bg-purple-700 transition">
+Follow
+</button>
+
+</div>
+
+<div class="flex items-center justify-between">
+
+<div class="flex items-center gap-3">
+
+<img
+src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=150&auto=format&fit=crop"
+class="w-12 h-12 rounded-full object-cover"
+/>
+
+<div>
+
+<p class="font-bold text-sm">
+Marcus Thorne
+</p>
+
+<p class="text-xs text-gray-500">
+@marcus_mesh
+</p>
+
+</div>
+
+</div>
+
+<button class="px-4 py-2 rounded-full bg-purple-600 text-sm font-bold hover:bg-purple-700 transition">
+Follow
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</aside>
+
+</main>
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50">
+
+<div class="glass rounded-full px-5 py-3 flex items-center gap-3 shadow-2xl">
+
+<a href="home.html" class="nav-btn active">
+⌂
+</a>
+
+<a href="search.html" class="nav-btn">
+⌕
+</a>
+
+<a href="reels.html" class="nav-btn">
+▶
+</a>
+
+<a href="chat.html" class="nav-btn">
+✉
+</a>
+
+<a href="profile.html" class="nav-btn">
+◎
+</a>
+
+<a href="settings.html" class="nav-btn">
+⚙
+</a>
+
+</div>
+
+</nav>
+
+<script src="nav.js"></script>
+
+<script>
+
+// THEME SUPPORT
+
+const savedTheme = localStorage.getItem("vyra-theme");
+
+if(savedTheme === "light"){
+    document.body.style.background = "#f5f5f5";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VYRA Social | Reels Stream</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Manrope', 'sans-serif'],
+            orbitron: ['Orbitron', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body { background-color: #070709; overflow: hidden; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="text-gray-100 antialiased selection:bg-fuchsia-500 selection:text-white">
+
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useEffect, useMemo, useRef, useState } = React;
+
+    // URL-based reel videos + Shorts/Reels-style clips.
+    // NOTE: These are public video URLs intended for embedding/autoplay. If a host blocks playback,
+    // replace urls with ones you know support iframe autoplay/loop.
+    const DON_TOLIVER_FWU_AUDIO = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"; // placeholder audio URL
+
+    const STREAM_REELS = [
+      {
+        id: 1,
+        author: "Sora Tanaka",
+        handle: "@sora_pixels",
+        avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150&auto=format&fit=crop",
+        description: "Compiling shaders for the new localized augmented mirror grid layer. Real-time feedback loops are insane! 🌌✨ #creativecoding #cyberpunk #vfx",
+        audioTrack: "Don Toliver — FWU",
+        videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+        bgAsset: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=600&auto=format&fit=crop",
+        likes: 14203,
+        liked: false,
+        bookmarked: false,
+        comments: [
+          { id: 1, user: "Kai_Cyber", text: "Are these WebGL fragments or native compute shaders?" },
+          { id: 2, user: "Aura_Aesthet", text: "The refraction coefficient mapping is breathtaking." }
+        ],
+        videoKind: "reels"
+      },
+      {
+        id: 2,
+        author: "Alex Rivers",
+        handle: "@alex_adventures",
+        avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=150&auto=format&fit=crop",
+        description: "Checking out the server core sub-levels beneath Shinjuku. The cable management here is structural art. 🏙️🔌 #tokyolife #techspace #aesthetic",
+        audioTrack: "Don Toliver — FWU",
+        videoUrl: "https://www.w3schools.com/html/movie.mp4",
+        bgAsset: "https://images.unsplash.com/photo-1540959733332-eab4deceeaf7?q=80&w=600&auto=format&fit=crop",
+        likes: 8934,
+        liked: true,
+        bookmarked: true,
+        comments: [
+          { id: 3, user: "Nova Vision", text: "Reminds me of early distributed architecture rooms." }
+        ],
+        videoKind: "reels"
+      },
+      {
+        id: 3,
+        author: "Zuri Design",
+        handle: "@zuri_design",
+        avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&auto=format&fit=crop",
+        description: "Deconstructing modern social application panels into fluid micro-viewport layers. Design should feel like zero-gravity physics. 🎨📐 #uidesign #uxlabs #interface",
+        audioTrack: "Don Toliver — FWU",
+        videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+        bgAsset: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=600&auto=format&fit=crop",
+        likes: 24190,
+        liked: false,
+        bookmarked: false,
+        comments: [
+          { id: 4, user: "Marcus Thorne", text: "Figma vector blueprints are going directly to production." }
+        ],
+        videoKind: "shorts"
+      }
+    ];
+
+    function App() {
+      const [reels, setReels] = useState(STREAM_REELS);
+      const [activeIndex, setActiveIndex] = useState(0);
+      const [showComments, setShowComments] = useState(false);
+      const [newCommentText, setNewCommentText] = useState("");
+
+      const [audioEnabled, setAudioEnabled] = useState(false);
+      const audioRef = useRef(null);
+
+      const currentReel = reels[activeIndex];
+
+      useEffect(() => {
+        if (!audioRef.current) return;
+        audioRef.current.loop = true;
+        audioRef.current.muted = !audioEnabled;
+      }, [audioEnabled]);
+
+      const handleToggleLike = () => {
+        setReels(prev => prev.map((r, i) => i === activeIndex ? {
+          ...r,
+          likes: r.liked ? r.likes - 1 : r.likes + 1,
+          liked: !r.liked
+        } : r));
+      };
+
+      const handleToggleBookmark = () => {
+        setReels(prev => prev.map((r, i) => i === activeIndex ? {
+          ...r,
+          bookmarked: !r.bookmarked
+        } : r));
+      };
+
+      const handleAddComment = (e) => {
+        e.preventDefault();
+        if (!newCommentText.trim()) return;
+
+        setReels(prev => prev.map((r, i) => i === activeIndex ? {
+          ...r,
+          comments: [...r.comments, { id: Date.now(), user: "You (Moses)", text: newCommentText.trim() }]
+        } : r));
+
+        setNewCommentText("");
+      };
+
+      const handleNextStream = () => {
+        if (activeIndex < reels.length - 1) setActiveIndex(activeIndex + 1);
+        else setActiveIndex(0);
+        setShowComments(false);
+      };
+
+      const handlePrevStream = () => {
+        if (activeIndex > 0) {
+          setActiveIndex(activeIndex - 1);
+          setShowComments(false);
+        }
+      };
+
+      const requestPlayAudio = async () => {
+        try {
+          if (!audioRef.current) return;
+          setAudioEnabled(true);
+          // some browsers require explicit play
+          await audioRef.current.play();
+        } catch (e) {
+          // ignore; user interaction should be enough
+          console.warn(e);
+        }
+      };
+
+      const toggleAudio = async () => {
+        if (!audioRef.current) return;
+        if (!audioEnabled) {
+          await requestPlayAudio();
+        } else {
+          setAudioEnabled(false);
+          try { audioRef.current.pause(); } catch {}
+        }
+      };
+
+      return (
+        <div className="h-screen w-screen bg-[#020203] text-gray-100 flex flex-col font-sans select-none overflow-hidden relative">
+
+          <audio ref={audioRef} src={DON_TOLIVER_FWU_AUDIO} preload="auto" />
+
+          <header className="absolute top-0 inset-x-0 h-16 z-40 bg-gradient-to-b from-black/80 to-transparent flex items-center justify-between px-6">
+            <div className="font-orbitron font-black text-xl tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-fuchsia-500 via-purple-400 to-cyan-400">
+              VYRA
+            </div>
+            <div className="flex items-center gap-4">
+              <span className="text-[10px] font-orbitron font-bold text-cyan-400 bg-cyan-500/10 border border-cyan-400/20 px-2.5 py-1 rounded-md tracking-wider">
+                REELS STREAM
+              </span>
+            </div>
+          </header>
+
+          <main className="flex-1 w-full flex items-center justify-center relative p-2 sm:p-4">
+            <div className="w-full max-w-[420px] h-[84vh] sm:h-[88vh] bg-black border border-white/10 rounded-[32px] relative overflow-hidden flex shadow-[0_0_50px_rgba(0,0,0,0.8)]">
+
+              {/* Background */}
+              <div className="absolute inset-0 z-0">
+                <img
+                  src={currentReel.bgAsset}
+                  alt="Stream background backdrop"
+                  className="w-full h-full object-cover brightness-[0.65] contrast-[1.05]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/20 to-black/40" />
+              </div>
+
+              {/* Video Layer */}
+              <div className="absolute inset-0 z-1">
+                <video
+                  key={currentReel.id}
+                  src={currentReel.videoUrl}
+                  className="w-full h-full object-cover"
+                  autoPlay
+                  playsInline
+                  muted
+                  loop
+                  controls={false}
+                />
+              </div>
+
+              {/* Text Meta Overlay */}
+              <div className="absolute bottom-0 left-0 right-14 p-5 z-10 space-y-3 pointer-events-auto">
+                <div className="flex items-center gap-2.5">
+                  <img src={currentReel.avatar} alt={currentReel.author} className="w-9 h-9 rounded-full object-cover ring-2 ring-fuchsia-500" />
+                  <div>
+                    <h3 className="text-sm font-bold text-white flex items-center gap-1">{currentReel.author}</h3>
+                    <p className="text-[11px] text-gray-400">{currentReel.handle}</p>
+                  </div>
+                  <button
+                    onClick={() => alert('Follow clicked (demo).')}
+                    className="text-[10px] bg-white/10 hover:bg-white text-white hover:text-black font-bold px-2.5 py-1 rounded-full transition ml-2"
+                  >
+                    Follow
+                  </button>
+                </div>
+
+                <p className="text-xs text-gray-200 leading-relaxed font-normal line-clamp-3">{currentReel.description}</p>
+
+                <div className="flex items-center gap-2 text-[11px] text-cyan-400 font-semibold bg-white/[0.04] p-2 rounded-xl border border-white/5 whitespace-nowrap overflow-hidden">
+                  <span className="animate-pulse">🎵</span>
+                  <div className="overflow-hidden relative w-full">
+                    <p className="whitespace-nowrap inline-block animate-none truncate">{currentReel.audioTrack}</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Actions */}
+              <div className="absolute right-2 bottom-6 w-12 z-20 flex flex-col items-center gap-5">
+
+                <button onClick={handleToggleLike} className="group flex flex-col items-center gap-1 focus:outline-none">
+                  <div className={`w-11 h-11 rounded-full flex items-center justify-center transition backdrop-blur-md border ${
+                    currentReel.liked ? 'bg-fuchsia-600 text-white border-fuchsia-500' : 'bg-black/40 text-gray-200 border-white/10 hover:bg-black/60'
+                  }`}>
+                    <span className="text-lg">{currentReel.liked ? '💖' : '🤍'}</span>
+                  </div>
+                  <span className="text-[10px] font-bold text-gray-300 tracking-wide">{currentReel.likes.toLocaleString()}</span>
+                </button>
+
+                <button onClick={() => setShowComments(!showComments)} className="group flex flex-col items-center gap-1 focus:outline-none">
+                  <div className="w-11 h-11 rounded-full bg-black/40 border border-white/10 flex items-center justify-center transition backdrop-blur-md hover:bg-black/60 text-gray-200">
+                    <span className="text-lg">💬</span>
+                  </div>
+                  <span className="text-[10px] font-bold text-gray-300 tracking-wide">{currentReel.comments.length}</span>
+                </button>
+
+                <button onClick={handleToggleBookmark} className="flex flex-col items-center focus:outline-none">
+                  <div className={`w-11 h-11 rounded-full flex items-center justify-center transition backdrop-blur-md border ${
+                    currentReel.bookmarked ? 'bg-cyan-600 text-white border-cyan-500' : 'bg-black/40 text-gray-200 border-white/10 hover:bg-black/60'
+                  }`}>
+                    <span className="text-base">{currentReel.bookmarked ? '⭐' : '📁'}</span>
+                  </div>
+                </button>
+
+                <button
+                  onClick={toggleAudio}
+                  className="flex flex-col items-center focus:outline-none"
+                  title="Play/Stop FWU audio"
+                >
+                  <div className={`w-11 h-11 rounded-full bg-black/40 border border-white/10 flex items-center justify-center transition backdrop-blur-md hover:bg-black/60 ${audioEnabled ? 'text-fuchsia-400' : 'text-gray-200'}`}>
+                    <span className="text-sm">{audioEnabled ? '⏸' : '▶'}</span>
+                  </div>
+                </button>
+
+              </div>
+
+              {/* Comments Drawer */}
+              <div
+                className={`absolute inset-x-0 bottom-0 bg-[#0c0c10]/95 border-t border-white/10 rounded-t-[24px] z-30 transition-all duration-300 ease-in-out flex flex-col ${
+                  showComments ? 'h-[50%]' : 'h-0 opacity-0 pointer-events-none'
+                }`}
+              >
+                <div className="p-3.5 border-b border-white/5 flex items-center justify-between">
+                  <span className="text-xs font-orbitron font-bold tracking-wider text-gray-400">Comments Stream</span>
+                  <button onClick={() => setShowComments(false)} className="text-xs text-gray-500 hover:text-white px-2">✕</button>
+                </div>
+
+                <div className="flex-1 overflow-y-auto no-scrollbar p-4 space-y-3.5">
+                  {currentReel.comments.map(c => (
+                    <div key={c.id} className="text-xs bg-white/[0.02] border border-white/[0.04] p-2.5 rounded-xl">
+                      <span className="font-extrabold text-fuchsia-400 block mb-0.5">{c.user}</span>
+                      <span className="text-gray-300 leading-normal">{c.text}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <form onSubmit={handleAddComment} className="p-3 border-t border-white/5 flex gap-2 bg-black/20">
+                  <input
+                    type="text"
+                    value={newCommentText}
+                    onChange={(e) => setNewCommentText(e.target.value)}
+                    placeholder="Drop an instant transmission..."
+                    className="flex-1 h-9 bg-white/[0.04] border border-white/10 rounded-xl px-3 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-fuchsia-500"
+                  />
+                  <button type="submit" className="px-4 bg-fuchsia-600 hover:bg-fuchsia-500 text-white font-bold text-xs rounded-xl transition">
+                    Send
+                  </button>
+                </form>
+              </div>
+
+            </div>
+
+            {/* Next/Prev */}
+            <div className="absolute right-4 sm:right-12 xl:right-24 top-1/2 -translate-y-1/2 flex flex-col gap-3 z-40">
+              <button
+                onClick={handlePrevStream}
+                disabled={activeIndex === 0}
+                className="w-12 h-12 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-fuchsia-500 flex items-center justify-center font-bold hover:bg-white/5 transition disabled:opacity-20 disabled:cursor-not-allowed"
+                title="Previous Node"
+              >
+                ▲
+              </button>
+              <div className="text-center font-orbitron text-[10px] font-black tracking-widest text-gray-500 py-1">
+                {activeIndex + 1} / {reels.length}
+              </div>
+              <button
+                onClick={handleNextStream}
+                className="w-12 h-12 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-cyan-500 flex items-center justify-center font-bold hover:bg-white/5 transition"
+                title="Next Node"
+              >
+                ▼
+              </button>
+            </div>
+
+          </main>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
+

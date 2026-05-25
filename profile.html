@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VYRA // Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Manrope',sans-serif;
+      background:#050505;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:'';
+      position:fixed;
+      inset:0;
+      background:
+      radial-gradient(circle at top left, rgba(255,0,212,.16), transparent 35%),
+      radial-gradient(circle at bottom right, rgba(0,229,255,.12), transparent 35%),
+      linear-gradient(to bottom,#050505,#09090d);
+      z-index:-2;
+    }
+
+    .animated-grid{
+      position:fixed;
+      inset:0;
+      background-image:
+      linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+      background-size:40px 40px;
+      animation:gridMove 18s linear infinite;
+      z-index:-1;
+      opacity:.25;
+    }
+
+    @keyframes gridMove{
+      from{transform:translateY(0px)}
+      to{transform:translateY(40px)}
+    }
+
+    .container{
+      width:min(1200px,92%);
+      margin:auto;
+      padding-bottom:120px;
+    }
+
+    .profile-card{
+      margin-top:40px;
+      background:rgba(255,255,255,.03);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:36px;
+      overflow:hidden;
+      backdrop-filter:blur(20px);
+      box-shadow:0 0 40px rgba(255,0,212,.08);
+    }
+
+    .cover{
+      height:320px;
+      position:relative;
+      background:url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?q=80&w=1600&auto=format&fit=crop') center/cover;
+    }
+
+    .cover::after{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:linear-gradient(to top,#050505,transparent 70%);
+    }
+
+    .profile-content{
+      padding:0 40px 40px;
+      position:relative;
+      margin-top:-90px;
+    }
+
+    .profile-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-end;
+      flex-wrap:wrap;
+      gap:20px;
+    }
+
+    .avatar-wrap{
+      display:flex;
+      align-items:flex-end;
+      gap:24px;
+      flex-wrap:wrap;
+    }
+
+    .avatar{
+      width:170px;
+      height:170px;
+      border-radius:50%;
+      border:6px solid #050505;
+      object-fit:cover;
+      box-shadow:0 0 40px rgba(255,0,212,.3);
+    }
+
+    .user-info h1{
+      font-size:2.5rem;
+      font-weight:800;
+    }
+
+    .handle{
+      color:#00e5ff;
+      margin-top:6px;
+      font-weight:600;
+    }
+
+    .bio{
+      margin-top:14px;
+      max-width:700px;
+      color:#d1d5db;
+      line-height:1.8;
+    }
+
+    .action-buttons{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      border:none;
+      padding:14px 26px;
+      border-radius:18px;
+      cursor:pointer;
+      font-weight:800;
+      transition:.3s;
+      font-size:.95rem;
+    }
+
+    .primary-btn{
+      background:linear-gradient(135deg,#ff00cc,#00e5ff);
+      color:black;
+      box-shadow:0 0 25px rgba(255,0,212,.3);
+    }
+
+    .secondary-btn{
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.1);
+      color:white;
+    }
+
+    .btn:hover{
+      transform:translateY(-3px) scale(1.02);
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+      margin-top:40px;
+    }
+
+    .stat-box{
+      background:rgba(255,255,255,.03);
+      border:1px solid rgba(255,255,255,.06);
+      padding:24px;
+      border-radius:24px;
+      text-align:center;
+    }
+
+    .stat-box h2{
+      font-size:2rem;
+      color:#00e5ff;
+      margin-bottom:6px;
+    }
+
+    .stories{
+      margin-top:40px;
+      display:flex;
+      gap:18px;
+      overflow-x:auto;
+      padding-bottom:10px;
+    }
+
+    .stories::-webkit-scrollbar{display:none;}
+
+    .story{
+      min-width:95px;
+      text-align:center;
+      cursor:pointer;
+    }
+
+    .story-ring{
+      width:84px;
+      height:84px;
+      border-radius:50%;
+      padding:3px;
+      background:linear-gradient(135deg,#ff00cc,#00e5ff);
+      margin:auto;
+    }
+
+    .story img{
+      width:100%;
+      height:100%;
+      border-radius:50%;
+      object-fit:cover;
+      border:3px solid #050505;
+    }
+
+    .story p{
+      margin-top:10px;
+      font-size:.85rem;
+      color:#ddd;
+    }
+
+    .content-grid{
+      margin-top:40px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:20px;
+    }
+
+    .post-card{
+      position:relative;
+      overflow:hidden;
+      border-radius:28px;
+      height:360px;
+      background:#111;
+      border:1px solid rgba(255,255,255,.08);
+      cursor:pointer;
+    }
+
+    .post-card img,
+    .post-card video{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:transform .5s;
+    }
+
+    .post-card:hover img,
+    .post-card:hover video{
+      transform:scale(1.08);
+    }
+
+    .post-overlay{
+      position:absolute;
+      inset:0;
+      background:linear-gradient(to top,rgba(0,0,0,.9),transparent 60%);
+      display:flex;
+      align-items:flex-end;
+      padding:24px;
+      font-weight:700;
+      opacity:0;
+      transition:.3s;
+    }
+
+    .post-card:hover .post-overlay{
+      opacity:1;
+    }
+
+    .bottom-nav{
+      position:fixed;
+      bottom:20px;
+      left:50%;
+      transform:translateX(-50%);
+      width:min(700px,92%);
+      height:78px;
+      background:rgba(10,10,10,.7);
+      border:1px solid rgba(255,255,255,.08);
+      backdrop-filter:blur(20px);
+      border-radius:30px;
+      display:flex;
+      justify-content:space-around;
+      align-items:center;
+      z-index:100;
+    }
+
+    .nav-item{
+      text-decoration:none;
+      color:#bbb;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:6px;
+      font-size:.78rem;
+      font-weight:700;
+      transition:.3s;
+    }
+
+    .nav-item:hover,
+    .nav-item.active{
+      color:#00e5ff;
+      transform:translateY(-4px);
+    }
+
+    .edit-modal{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.75);
+      backdrop-filter:blur(8px);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:300;
+      padding:20px;
+    }
+
+    .edit-box{
+      width:min(520px,100%);
+      background:#0b0b10;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:32px;
+      padding:34px;
+      box-shadow:0 0 60px rgba(255,0,212,.15);
+    }
+
+    .edit-box h2{
+      font-family:'Orbitron',sans-serif;
+      margin-bottom:24px;
+      letter-spacing:1px;
+    }
+
+    .field{
+      margin-bottom:18px;
+    }
+
+    .field label{
+      display:block;
+      margin-bottom:8px;
+      color:#ccc;
+      font-weight:700;
+    }
+
+    .field input,
+    .field textarea{
+      width:100%;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:18px;
+      padding:16px;
+      color:white;
+      outline:none;
+      font-family:'Manrope',sans-serif;
+    }
+
+    .field textarea{
+      min-height:120px;
+      resize:none;
+    }
+
+    .modal-actions{
+      display:flex;
+      justify-content:flex-end;
+      gap:14px;
+      margin-top:26px;
+    }
+
+    .story-modal{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.9);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:400;
+    }
+
+    .story-modal img{
+      width:min(400px,90%);
+      border-radius:30px;
+      box-shadow:0 0 40px rgba(255,0,212,.2);
+    }
+
+    .close-story{
+      position:absolute;
+      top:30px;
+      right:30px;
+      width:48px;
+      height:48px;
+      border-radius:50%;
+      border:none;
+      background:white;
+      cursor:pointer;
+      font-size:1.2rem;
+      font-weight:900;
+    }
+
+    @media(max-width:900px){
+      .stats{
+        grid-template-columns:repeat(2,1fr);
+      }
+
+      .profile-content{
+        padding:0 20px 30px;
+      }
+
+      .avatar{
+        width:130px;
+        height:130px;
+      }
+    }
+
+    @media(max-width:600px){
+      .stats{
+        grid-template-columns:1fr;
+      }
+
+      .profile-top{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      .user-info h1{
+        font-size:2rem;
+      }
+
+      .cover{
+        height:250px;
+      }
+    }
+  </style>
+
+</head>
+<body>
+
+<div class="animated-grid"></div>
+
+<div class="container">
+
+  <div class="profile-card">
+
+```
+<div class="cover"></div>
+
+<div class="profile-content">
+
+  <div class="profile-top">
+
+    <div class="avatar-wrap">
+      <img id="profileAvatar" class="avatar" src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=500&auto=format&fit=crop">
+
+      <div class="user-info">
+        <h1 id="profileName">Moses Junior</h1>
+        <div class="handle" id="profileHandle">@visionary_dev</div>
+        <p class="bio" id="profileBio">
+          Building futuristic digital experiences. Founder of VYRA Social. UI systems, AI products, immersive web apps, and next-gen social networking experiences.
+        </p>
+      </div>
+    </div>
+
+    <div class="action-buttons">
+      <button class="btn primary-btn" onclick="openEditModal()">Edit Profile</button>
+      <button class="btn secondary-btn">Share Profile</button>
+    </div>
+
+  </div>
+
+  <div class="stats">
+    <div class="stat-box">
+      <h2>148</h2>
+      <p>Posts</p>
+    </div>
+
+    <div class="stat-box">
+      <h2>12.8K</h2>
+      <p>Followers</p>
+    </div>
+
+    <div class="stat-box">
+      <h2>1,204</h2>
+      <p>Following</p>
+    </div>
+
+    <div class="stat-box">
+      <h2>98%</h2>
+      <p>Engagement</p>
+    </div>
+  </div>
+
+  <div class="stories">
+    <div class="story" onclick="openStory('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop')">
+      <div class="story-ring">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=500&auto=format&fit=crop">
+      </div>
+      <p>Travel</p>
+    </div>
+
+    <div class="story" onclick="openStory('https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop')">
+      <div class="story-ring">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=500&auto=format&fit=crop">
+      </div>
+      <p>Setup</p>
+    </div>
+
+    <div class="story" onclick="openStory('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop')">
+      <div class="story-ring">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=500&auto=format&fit=crop">
+      </div>
+      <p>Tech</p>
+    </div>
+
+    <div class="story" onclick="openStory('https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop')">
+      <div class="story-ring">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=500&auto=format&fit=crop">
+      </div>
+      <p>Nature</p>
+    </div>
+  </div>
+
+  <div class="content-grid">
+
+    <div class="post-card">
+      <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop">
+      <div class="post-overlay">🔥 Building AI social systems</div>
+    </div>
+
+    <div class="post-card">
+      <video autoplay muted loop>
+        <source src="https://cdn.coverr.co/videos/coverr-working-on-a-laptop-5176/1080p.mp4" type="video/mp4">
+      </video>
+      <div class="post-overlay">🎥 Creator Studio</div>
+    </div>
+
+    <div class="post-card">
+      <img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=1200&auto=format&fit=crop">
+      <div class="post-overlay">🌆 Night lifestyle</div>
+    </div>
+
+    <div class="post-card">
+      <video autoplay muted loop>
+        <source src="https://cdn.coverr.co/videos/coverr-girl-working-on-computer-1564840429646?download=1080p" type="video/mp4">
+      </video>
+      <div class="post-overlay">🚀 Creative workflow</div>
+    </div>
+
+  </div>
+
+</div>
+```
+
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <a class="nav-item" href="home.html">🏠<span>Home</span></a>
+  <a class="nav-item" href="chat.html">💬<span>Chats</span></a>
+  <a class="nav-item active" href="profile.html">👤<span>Profile</span></a>
+  <a class="nav-item" href="reels.html">▶<span>Reels</span></a>
+  <a class="nav-item" href="settings.html">⚙<span>Settings</span></a>
+</div>
+
+<div class="edit-modal" id="editModal">
+  <div class="edit-box">
+    <h2>EDIT PROFILE</h2>
+
+```
+<div class="field">
+  <label>Full Name</label>
+  <input type="text" id="editName" value="Moses Junior">
+</div>
+
+<div class="field">
+  <label>Username</label>
+  <input type="text" id="editHandle" value="@visionary_dev">
+</div>
+
+<div class="field">
+  <label>Bio</label>
+  <textarea id="editBio">Building futuristic digital experiences. Founder of VYRA Social.</textarea>
+</div>
+
+<div class="field">
+  <label>Profile Image URL</label>
+  <input type="text" id="editAvatar" value="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=500&auto=format&fit=crop">
+</div>
+
+<div class="modal-actions">
+  <button class="btn secondary-btn" onclick="closeEditModal()">Cancel</button>
+  <button class="btn primary-btn" onclick="saveProfile()">Save Changes</button>
+</div>
+```
+
+  </div>
+</div>
+
+<div class="story-modal" id="storyModal">
+  <button class="close-story" onclick="closeStory()">✕</button>
+  <img id="storyViewer" src="">
+</div>
+
+<script src="nav.js"></script>
+
+<script>
+
+function openEditModal(){
+  document.getElementById('editModal').style.display='flex';
+}
+
+function closeEditModal(){
+  document.getElementById('editModal').style.display='none';
+}
+
+function saveProfile(){
+
+  const name=document.getElementById('editName').value;
+  const handle=document.getElementById('editHandle').value;
+  const bio=document.getElementById('editBio').value;
+  const avatar=document.getElementById('editAvatar').value;
+
+  document.getElementById('profileName').innerText=name;
+  document.getElementById('profileHandle').innerText=handle;
+  document.getElementById('profileBio').innerText=bio;
+  document.getElementById('profileAvatar').src=avatar;
+
+  localStorage.setItem('vyra_profile_name',name);
+  localStorage.setItem('vyra_profile_handle',handle);
+  localStorage.setItem('vyra_profile_bio',bio);
+  localStorage.setItem('vyra_profile_avatar',avatar);
+
+  closeEditModal();
+
+  alert('Profile updated successfully ✨');
+}
+
+function loadSavedProfile(){
+
+  const savedName=localStorage.getItem('vyra_profile_name');
+  const savedHandle=localStorage.getItem('vyra_profile_handle');
+  const savedBio=localStorage.getItem('vyra_profile_bio');
+  const savedAvatar=localStorage.getItem('vyra_profile_avatar');
+
+  if(savedName){
+    document.getElementById('profileName').innerText=savedName;
+    document.getElementById('editName').value=savedName;
+  }
+
+  if(savedHandle){
+    document.getElementById('profileHandle').innerText=savedHandle;
+    document.getElementById('editHandle').value=savedHandle;
+  }
+
+  if(savedBio){
+    document.getElementById('profileBio').innerText=savedBio;
+    document.getElementById('editBio').value=savedBio;
+  }
+
+  if(savedAvatar){
+    document.getElementById('profileAvatar').src=savedAvatar;
+    document.getElementById('editAvatar').value=savedAvatar;
+  }
+}
+
+function openStory(src){
+  document.getElementById('storyModal').style.display='flex';
+  document.getElementById('storyViewer').src=src;
+}
+
+function closeStory(){
+  document.getElementById('storyModal').style.display='none';
+}
+
+window.onload=()=>{
+  loadSavedProfile();
+}
+
+</script>
+
+</body>
+</html>

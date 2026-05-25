@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VYRA Social | Settings and Activity</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Manrope', 'sans-serif'],
+            orbitron: ['Orbitron', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #0c0d14; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="text-gray-100 antialiased font-sans">
+
+  <div id="root"></div>
+
+<script type="text/babel">
+    const { useState } = React;
+
+    function App() {
+      const handleSecureSignout = () => {
+        if (confirm("Are you sure you want to log out?")) {
+          try {
+            localStorage.removeItem('vyra_logged_in');
+          } catch (e) {}
+          alert("Logged out successfully.");
+          // Redirect back to login page
+          window.location.href = 'login.html';
+        }
+      };
+
+      return (
+        <div className="min-h-screen bg-[#070709] flex justify-end">
+          
+          {/* Main Full Sidebar Chassis */}
+          <div className="w-full max-w-md bg-[#0c0d14] h-screen border-l border-white/5 flex flex-col shadow-2xl relative">
+            
+            {/* Top Fixed Header Panel */}
+            <div className="flex items-center gap-4 p-5 border-b border-white/5 bg-[#0c0d14]/90 backdrop-blur-md sticky top-0 z-10">
+              <a 
+                href="profile.html"
+                className="text-gray-400 hover:text-white transition"
+                title="Return to Identity Node"
+              >
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+              </a>
+              <span className="font-semibold text-lg text-white">Settings and activity</span>
+            </div>
+
+            {/* Scrollable List Area */}
+            <div className="flex-1 overflow-y-auto no-scrollbar pb-10">
+              
+              {/* SECTION: ACCOUNTS CENTRE */}
+              <div className="p-4 border-b border-white/5 hover:bg-white/[0.02] cursor-pointer transition flex items-center justify-between">
+                <div className="flex items-center gap-4">
+                  <span className="text-xl">👤</span>
+                  <div>
+                    <span className="text-sm font-medium text-white block">Accounts Centre</span>
+                    <span className="text-[11px] text-gray-400 block mt-0.5">Password, security, personal details, ad preferences</span>
+                  </div>
+                </div>
+                <span className="text-gray-600 text-sm">➔</span>
+              </div>
+
+              {/* SECTION: HOW YOU USE VYRA */}
+              <div className="pt-4 border-b border-white/5 pb-2">
+                <span className="text-[11px] font-bold text-gray-500 block px-4 pb-2">How you use VYRA</span>
+                
+                <div className="flex items-center justify-between px-4 py-3 hover:bg-white/[0.02] cursor-pointer transition">
+                  <div className="flex items-center gap-4">
+                    <span className="text-base text-gray-300">🔖</span>
+                    <span className="text-sm text-gray-200">Saved</span>
+                  </div>
+                  <span className="text-gray-600 text-sm">➔</span>
+                </div>
+
+                <div className="flex items-center justify-between px-4 py-3 hover:bg-white/[0.02] cursor-pointer transition">
+                  <div className="flex items-center gap-4">
+                    <span className="text-base text-gray-300">⏳</span>
+                    <span className="text-sm text-gray-200">Archive</span>
+                  </div>
+                  <span className="text-gray-600 text-sm">➔</span>
+                </div>
+
+                <div className="flex items-center justify-between px-4 py-3 hover:bg-white/[0.02] cursor-pointer transition">
+                  <div className="flex items-center gap-4">
+                    <span className="text-base text-gray-300">📊</span>
+                    <span className="text-sm text-gray-200">Your activity</span>
+                  </div>
+                  <span className="text-gray-600 text-sm">➔</span>
+                </div>
+
+                <div className="flex items-center justify-between px-4 py-3 hover:bg-white/[0.02] cursor-pointer transition">
+                  <div className="flex items-center gap-4">
+                    <span className="text-base text-gray-300">🔔</span>
+                    <span className="text-sm text-gray-200">Notifications</span>
+                  </div>
+                  <span className="text-gray-600 text-sm">➔</span>
+                </div>
+
+                <div className="flex items-center justify-between px-4 py-3 hover:bg-white/[0.02] cursor-pointer transition">
+                  <div className="flex items-center gap-4">
+                    <span className="text-base text-gray-300">⏱️</span>
+                    <span className="text-sm text-gray-200">Time management</span>
+                  </div>
+                  <span className="text-gray-600 text-sm">➔</span>
+                </div>
+              </div>
+
+              {/* SECTION: FOR PROFESSIONALS */}
+              <div className="pt-4 border-b border-white/5 pb-2">
+                <span className="text-[11px] font-bold text-gray-500 block px-4 pb-2">For professionals</span>
+                
+                <div className="flex items-center justify-between px-4 py-3 hover:bg-white/[0.02] cursor-pointer transition">
+                  <div className="flex items-center gap-4">
+                    <span className="text-base text-gray-300">📈</span>
+                    <span className="text-sm text-gray-200">Insights</span>
+                  </div>
+                  <span className="text-gray-600 text-sm">➔</span>
+                </div>
+
+                <div className="flex items-center justify-between px-4 py-3 hover:bg-white/[0.02] cursor-pointer transition">
+                  <div className="flex items-center gap-4">
+                    <span className="text-base text-gray-300">🛡️</span>
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm text-gray-200">VYRA Verified</span>
+                      <span className="text-[11px] text-gray-500 font-medium">(Not subscribed)</span>
+                    </div>
+                  </div>
+                  <span className="text-gray-600 text-sm">➔</span>
+                </div>
+              </div>
+
+              {/* SECTION: MORE INFO AND SUPPORT */}
+              <div className="pt-4 border-b border-white/5 pb-2">
+                <span className="text-[11px] font-bold text-gray-500 block px-4 pb-2">More info and support</span>
+                
+                <div className="flex items-center justify-between px-4 py-3 hover:bg-white/[0.02] cursor-pointer transition">
+                  <div className="flex items-center gap-4">
+                    <span className="text-base text-gray-300">❓</span>
+                    <span className="text-sm text-gray-200">Help</span>
+                  </div>
+                  <span className="text-gray-600 text-sm">➔</span>
+                </div>
+
+                <div className="flex items-center justify-between px-4 py-3 hover:bg-white/[0.02] cursor-pointer transition">
+                  <div className="flex items-center gap-4">
+                    <span className="text-base text-gray-300">✨</span>
+                    <span className="text-sm text-gray-200">Meta AI support assistant</span>
+                  </div>
+                  <span className="text-gray-600 text-sm">➔</span>
+                </div>
+
+                <div className="flex items-center justify-between px-4 py-3 hover:bg-white/[0.02] cursor-pointer transition">
+                  <div className="flex items-center gap-4">
+                    <span className="text-base text-gray-300">👁️</span>
+                    <span className="text-sm text-gray-200">Privacy Centre</span>
+                  </div>
+                  <span className="text-gray-600 text-sm">➔</span>
+                </div>
+
+                <div className="flex items-center justify-between px-4 py-3 hover:bg-white/[0.02] cursor-pointer transition">
+                  <div className="flex items-center gap-4">
+                    <span className="text-base text-gray-300">ℹ️</span>
+                    <span className="text-sm text-gray-200">About</span>
+                  </div>
+                  <span className="text-gray-600 text-sm">➔</span>
+                </div>
+              </div>
+
+              {/* SECTION: LOGIN AND TERMINATION ACTIONS */}
+              <div className="pt-4 space-y-1">
+                <span className="text-[11px] font-bold text-gray-500 block px-4 pb-1">Login</span>
+                
+                <div className="px-4 py-3 hover:bg-white/[0.02] cursor-pointer transition">
+                  <span className="text-sm text-blue-500 font-medium">Add account</span>
+                </div>
+
+                {/* Final Social Style Log Out Anchor link */}
+                <div 
+                  onClick={handleSecureSignout}
+                  className="px-4 py-3 hover:bg-white/[0.02] cursor-pointer transition"
+                >
+                  <span className="text-sm text-red-500 font-medium">Log out</span>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>

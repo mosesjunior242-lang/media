@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VYRA Social | Discovery Network</title>
+  
+  <!-- Design System Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Core Structural CDNs (React, Babel, Tailwind) -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Manrope', 'sans-serif'],
+            orbitron: ['Orbitron', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    body { background-color: #070709; overflow-x: hidden; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    input, select { transition: all 0.2s ease-in-out; }
+  </style>
+</head>
+<body class="text-gray-100 antialiased selection:bg-fuchsia-500 selection:text-white">
+
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useMemo } = React;
+
+    // Search Matrix Database
+    const SEARCH_DATABASE = {
+      creators: [
+        { id: 1, name: "Sora Tanaka", handle: "@sora_pixels", avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150&auto=format&fit=crop", bio: "Visual Tech Architect & Digital Matter Shaper. Curating neon aesthetics.", followers: "42.8K", verified: true },
+        { id: 2, name: "Marcus Thorne", handle: "@marcus_mesh", avatar: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=150&auto=format&fit=crop", bio: "Full stack developer hacking systems and distributed interfaces.", followers: "12.4K", verified: false },
+        { id: 3, name: "Zuri Design", handle: "@zuri_design", avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&auto=format&fit=crop", bio: "Product designer setting trends in micro-frontend architectures.", followers: "89.1K", verified: true },
+        { id: 4, name: "Kai Cyber", handle: "@kai_cyber", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&auto=format&fit=crop", bio: "Protocol engineer & web3 enthusiast testing network bounds.", followers: "3.2K", verified: false }
+      ],
+      posts: [
+        { id: 101, author: "Nova Vision", handle: "@nova_vision", time: "2h ago", content: "Just launched our new localized platform layout grid layer! Dark glass aesthetics take over.", tags: ["#uidesign", "#web3"], likes: 1243 },
+        { id: 102, author: "Alex Rivers", handle: "@alex_adventures", time: "5h ago", content: "Lost in the neon valleys of Tokyo tonight. Found a stunning server node room coffee shop.", tags: ["#tokyolife", "#cyberpunk"], likes: 4209 },
+        { id: 103, author: "Zuri Design", handle: "@zuri_design", time: "1d ago", content: "Why breaking down monolithic layers inside your social views creates extreme scaling efficiency.", tags: ["#uidesign", "#architecture"], likes: 932 },
+        { id: 104, author: "Sora Tanaka", handle: "@sora_pixels", time: "2d ago", content: "Generated some fresh abstract vector blueprints for the spatial metadata renderer pipeline.", tags: ["#creative", "#cyberpunk"], likes: 512 }
+      ],
+      tags: [
+        { name: "#uidesign", volume: "42.1K posts", category: "Design" },
+        { name: "#cyberpunk", volume: "18.9K posts", category: "Lifestyle" },
+        { name: "#tokyolife", volume: "12.4K posts", category: "Travel" },
+        { name: "#web3", volume: "9.2K posts", category: "Tech" },
+        { name: "#architecture", volume: "7.1K posts", category: "Design" }
+      ]
+    };
+
+    function App() {
+      const [query, setQuery] = useState("");
+      const [activeTab, setActiveTab] = useState("all"); // "all" | "creators" | "posts" | "tags"
+      const [verifiedOnly, setVerifiedOnly] = useState(false);
+      const [followedCreators, setFollowedCreators] = useState({});
+
+      // Core Dynamic Filter Engine
+      const searchResults = useMemo(() => {
+        const cleanQuery = query.toLowerCase().trim();
+
+        // 1. Filter Creators Node
+        const creators = SEARCH_DATABASE.creators.filter(c => {
+          const match = c.name.toLowerCase().includes(cleanQuery) || c.handle.toLowerCase().includes(cleanQuery) || c.bio.toLowerCase().includes(cleanQuery);
+          return verifiedOnly ? (match && c.verified) : match;
+        });
+
+        // 2. Filter Posts Node
+        const posts = SEARCH_DATABASE.posts.filter(p => 
+          p.content.toLowerCase().includes(cleanQuery) || p.author.toLowerCase().includes(cleanQuery) || p.tags.some(t => t.toLowerCase().includes(cleanQuery))
+        );
+
+        // 3. Filter Tags Node
+        const tags = SEARCH_DATABASE.tags.filter(t => 
+          t.name.toLowerCase().includes(cleanQuery) || t.category.toLowerCase().includes(cleanQuery)
+        );
+
+        return { creators, posts, tags };
+      }, [query, verifiedOnly]);
+
+      const toggleFollow = (handle) => {
+        setFollowedCreators(prev => ({ ...prev, [handle]: !prev[handle] }));
+      };
+
+      const handleQuickSearch = (term) => {
+        setQuery(term);
+      };
+
+      // Check if anything has data to manage empty states gracefully
+      const hasResults = searchResults.creators.length > 0 || searchResults.posts.length > 0 || searchResults.tags.length > 0;
+
+      return (
+        <div className="min-h-screen bg-[#070709] text-gray-100 flex flex-col font-sans selection:bg-fuchsia-500 selection:text-white">
+          
+          {/* Header */}
+          <header className="sticky top-0 z-40 w-full border-b border-white/5 bg-[#070709]/80 backdrop-blur-xl h-16 flex items-center justify-between px-4 sm:px-8">
+            <div className="flex items-center gap-8 w-full max-w-6xl mx-auto">
+              <div className="font-orbitron font-black text-2xl tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-fuchsia-500 via-purple-400 to-cyan-400 cursor-pointer">
+                VYRA
+              </div>
+              
+              <div className="flex items-center gap-4 ml-auto">
+                <span className="text-xs font-orbitron tracking-widest text-fuchsia-400 font-bold bg-fuchsia-500/10 px-3 py-1 rounded-full border border-fuchsia-500/20">
+                  Discovery Node
+                </span>
+                <div className="w-10 h-10 rounded-full ring-2 ring-purple-500/20 bg-cover bg-center hidden sm:block" style={{ backgroundImage: `url('https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=150&auto=format&fit=crop')` }} />
+              </div>
+            </div>
+          </header>
+
+          {/* Primary Layout Wrapper */}
+          <main className="w-full max-w-4xl mx-auto flex-1 p-4 sm:p-8 space-y-6">
+            
+            {/* Real-time Centralized Search Console Panel */}
+            <div className="bg-white/[0.02] border border-white/5 rounded-3xl p-6 backdrop-blur-2xl relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-64 h-64 bg-fuchsia-500/5 blur-[80px] pointer-events-none rounded-full" />
+              
+              <h2 className="font-orbitron text-lg font-bold tracking-tight mb-4 text-white">Search System Core</h2>
+              
+              <div className="relative flex flex-col sm:flex-row gap-4">
+                <div className="relative flex-1">
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-base">🔍</span>
+                  <input 
+                    type="text"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder="Query users, network tags, or message indices..."
+                    className="w-full h-12 pl-12 pr-4 bg-white/[0.03] border border-white/10 rounded-2xl text-sm text-white placeholder-gray-500 focus:outline-none focus:border-fuchsia-500 focus:bg-white/[0.06]"
+                  />
+                  {query && (
+                    <button onClick={() => setQuery("")} className="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-gray-500 hover:text-white">
+                      ✕ Clear
+                    </button>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-3 bg-white/[0.02] border border-white/5 px-4 rounded-2xl h-12">
+                  <input 
+                    type="checkbox" 
+                    id="verified"
+                    checked={verifiedOnly}
+                    onChange={(e) => setVerifiedOnly(e.target.checked)}
+                    className="accent-fuchsia-500 h-4 w-4 rounded border-gray-300"
+                  />
+                  <label htmlFor="verified" className="text-xs text-gray-400 font-semibold select-none cursor-pointer whitespace-nowrap">
+                    Verified Creators Only
+                  </label>
+                </div>
+              </div>
+
+              {/* Quick Query Tag Accelerators */}
+              <div className="mt-4 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <span className="text-[11px] font-bold text-gray-500 uppercase tracking-wider whitespace-nowrap">Suggestions:</span>
+                {["#uidesign", "Sora", "#cyberpunk", "Tokyo", "Architecture"].map((term, i) => (
+                  <button
+                    key={i}
+                    onClick={() => handleQuickSearch(term)}
+                    className="text-xs bg-white/5 hover:bg-fuchsia-600/20 hover:text-fuchsia-400 text-gray-300 px-3 py-1 rounded-xl transition border border-white/[0.02]"
+                  >
+                    {term}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* View Filter Array Tabs */}
+            <div className="flex border-b border-white/5 gap-2 pb-px overflow-x-auto no-scrollbar">
+              {[
+                { id: "all", label: "All Sectors" },
+                { id: "creators", label: `Creators (${searchResults.creators.length})` },
+                { id: "posts", label: `Posts (${searchResults.posts.length})` },
+                { id: "tags", label: `Clusters (${searchResults.tags.length})` }
+              ].map(tab => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`px-4 py-3 text-sm font-semibold border-b-2 whitespace-nowrap transition-all ${
+                    activeTab === tab.id 
+                      ? "border-fuchsia-500 text-fuchsia-400 font-bold" 
+                      : "border-transparent text-gray-400 hover:text-gray-200"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+
+            {/* Search Content Node Output Router */}
+            <div className="space-y-8">
+              {!hasResults && (
+                <div className="text-center py-16 border border-dashed border-white/10 rounded-3xl bg-white/[0.01]">
+                  <p className="text-xl">⚠️</p>
+                  <p className="text-gray-400 text-sm mt-2 font-medium">No system metrics matching your index specifications found.</p>
+                  <button onClick={() => { setQuery(""); setVerifiedOnly(false); }} className="mt-4 text-xs font-bold text-fuchsia-400 underline hover:text-fuchsia-300">
+                    Reset Matrix Filters
+                  </button>
+                </div>
+              )}
+
+              {/* A. CREATORS NODE OUTPUT */}
+              {(activeTab === "all" || activeTab === "creators") && searchResults.creators.length > 0 && (
+                <div className="space-y-3">
+                  <h3 className="font-orbitron text-xs font-black tracking-widest text-gray-500 uppercase px-1">Matching Matrix Handlers</h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {searchResults.creators.map(creator => {
+                      const isFollowing = !!followedCreators[creator.handle];
+                      return (
+                        <div key={creator.id} className="bg-white/[0.02] border border-white/5 rounded-2xl p-4 flex items-start gap-3 backdrop-blur-xl hover:border-white/10 transition">
+                          <img src={creator.avatar} alt={creator.name} className="w-11 h-11 rounded-full object-cover ring-2 ring-white/5 flex-shrink-0" />
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center gap-1.5">
+                              <h4 className="text-sm font-bold text-white truncate">{creator.name}</h4>
+                              {creator.verified && <span className="text-[10px] bg-cyan-400/10 text-cyan-400 border border-cyan-400/20 px-1 rounded font-mono">✓</span>}
+                            </div>
+                            <p className="text-xs text-gray-500 font-medium">{creator.handle} • {creator.followers} followers</p>
+                            <p className="text-xs text-gray-400 mt-1.5 line-clamp-2 leading-relaxed">{creator.bio}</p>
+                          </div>
+                          <button
+                            onClick={() => toggleFollow(creator.handle)}
+                            className={`px-3 py-1 rounded-full text-xs font-bold transition-all flex-shrink-0 ${
+                              isFollowing 
+                                ? 'bg-white text-black' 
+                                : 'bg-purple-600/20 text-purple-300 border border-purple-500/30 hover:bg-purple-600 hover:text-white'
+                            }`}
+                          >
+                            {isFollowing ? "Following" : "Follow"}
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* B. POSTS FEED INDICES OUTPUT */}
+              {(activeTab === "all" || activeTab === "posts") && searchResults.posts.length > 0 && (
+                <div className="space-y-3">
+                  <h3 className="font-orbitron text-xs font-black tracking-widest text-gray-500 uppercase px-1">Indexed Message Injections</h3>
+                  <div className="space-y-4">
+                    {searchResults.posts.map(post => (
+                      <div key={post.id} className="bg-white/[0.02] border border-white/5 rounded-2xl p-5 backdrop-blur-xl hover:border-white/10 transition space-y-3">
+                        <div className="flex justify-between items-center text-xs">
+                          <span className="font-bold text-gray-300">{post.author} <span className="text-gray-500 font-normal">{post.handle}</span></span>
+                          <span className="text-gray-500">{post.time}</span>
+                        </div>
+                        <p className="text-sm text-gray-200 leading-relaxed">{post.content}</p>
+                        <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                          <div className="flex gap-2">
+                            {post.tags.map((t, idx) => (
+                              <span key={idx} onClick={() => setQuery(t)} className="text-xs text-fuchsia-400 font-semibold cursor-pointer hover:underline">
+                                {t}
+                              </span>
+                            ))}
+                          </div>
+                          <div className="text-xs text-gray-500 font-medium flex items-center gap-1.5">
+                            <span>💖</span> {post.likes} reactions
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* C. CLUSTERS TAGS OUTPUT */}
+              {(activeTab === "all" || activeTab === "tags") && searchResults.tags.length > 0 && (
+                <div className="space-y-3">
+                  <h3 className="font-orbitron text-xs font-black tracking-widest text-gray-500 uppercase px-1">Network Cluster Clusters</h3>
+                  <div className="bg-white/[0.02] border border-white/5 rounded-2xl divide-y divide-white/5 overflow-hidden">
+                    {searchResults.tags.map((tag, i) => (
+                      <div key={i} className="p-4 flex items-center justify-between hover:bg-white/[0.02] transition group">
+                        <div className="cursor-pointer" onClick={() => setQuery(tag.name)}>
+                          <p className="text-sm font-bold text-white group-hover:text-fuchsia-400 transition">{tag.name}</p>
+                          <p className="text-xs text-gray-500 mt-0.5">{tag.category} Architecture Sector</p>
+                        </div>
+                        <div className="flex items-center gap-4">
+                          <span className="text-xs text-gray-400 font-mono font-medium">{tag.volume}</span>
+                          <button 
+                            onClick={() => setQuery(tag.name)}
+                            className="text-xs bg-white/5 text-gray-300 border border-white/10 hover:bg-white hover:text-black px-3 py-1 rounded-xl font-bold transition"
+                          >
+                            Explore Segment
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+            </div>
+
+          </main>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+
+  </script>
+
+<script src="nav.js"></script>
+
+</body>
+</html>

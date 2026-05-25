@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VYRA Messages</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Manrope:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Manrope',sans-serif;
+background:#050505;
+color:white;
+overflow:hidden;
+height:100vh;
+display:grid;
+grid-template-columns:360px 1fr;
+}
+
+body::before{
+content:'';
+position:fixed;
+inset:0;
+background:
+radial-gradient(circle at top left, rgba(255,0,170,.18), transparent 30%),
+radial-gradient(circle at bottom right, rgba(0,229,255,.12), transparent 30%),
+url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1600&auto=format&fit=crop') center/cover;
+filter:brightness(.35);
+z-index:-2;
+}
+
+body::after{
+content:'';
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.55);
+z-index:-1;
+}
+
+.topbar{
+position:fixed;
+top:0;
+left:0;
+right:0;
+height:70px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 20px;
+backdrop-filter:blur(20px);
+background:rgba(0,0,0,.45);
+border-bottom:1px solid rgba(255,255,255,.08);
+z-index:1000;
+}
+
+.logo{
+font-family:'Orbitron',sans-serif;
+font-size:1.5rem;
+font-weight:900;
+background:linear-gradient(135deg,#ff00cc,#00e5ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.topbar-actions{
+display:flex;
+gap:10px;
+}
+
+.nav-btn{
+width:42px;
+height:42px;
+border-radius:14px;
+border:1px solid rgba(255,255,255,.08);
+background:rgba(255,255,255,.04);
+color:white;
+cursor:pointer;
+font-size:18px;
+position:relative;
+transition:.3s;
+}
+
+.nav-btn:hover{
+background:linear-gradient(135deg,#ff00cc,#00e5ff);
+color:black;
+transform:translateY(-2px);
+}
+
+.notify-dot{
+position:absolute;
+top:8px;
+right:8px;
+width:10px;
+height:10px;
+border-radius:50%;
+background:#ff0066;
+box-shadow:0 0 12px #ff0066;
+}
+
+.inbox-panel{
+margin-top:70px;
+background:rgba(255,255,255,.02);
+border-right:1px solid rgba(255,255,255,.06);
+display:flex;
+flex-direction:column;
+height:calc(100vh - 70px);
+backdrop-filter:blur(20px);
+}
+
+.inbox-header{
+padding:24px;
+}
+
+.inbox-header h1{
+font-family:'Orbitron',sans-serif;
+font-size:1.2rem;
+margin-bottom:20px;
+letter-spacing:2px;
+}
+
+.search-box{
+width:100%;
+height:48px;
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.08);
+border-radius:16px;
+padding:0 16px;
+color:white;
+outline:none;
+}
+
+.conversation-list{
+flex:1;
+overflow-y:auto;
+padding:10px;
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+.conversation-node{
+display:flex;
+align-items:center;
+gap:14px;
+padding:14px;
+border-radius:20px;
+cursor:pointer;
+transition:.3s;
+}
+
+.conversation-node:hover,
+.conversation-node.active{
+background:rgba(255,255,255,.06);
+}
+
+.avatar-container{
+position:relative;
+width:54px;
+height:54px;
+}
+
+.avatar{
+width:100%;
+height:100%;
+border-radius:50%;
+background-size:cover;
+background-position:center;
+}
+
+.status-dot{
+position:absolute;
+bottom:2px;
+right:2px;
+width:12px;
+height:12px;
+border-radius:50%;
+background:#00ff88;
+border:2px solid black;
+}
+
+.offline{
+background:#666;
+}
+
+.node-meta{
+flex:1;
+}
+
+.node-top{
+display:flex;
+justify-content:space-between;
+margin-bottom:4px;
+}
+
+.node-top h4{
+font-size:.95rem;
+}
+
+.time{
+font-size:.75rem;
+opacity:.5;
+}
+
+.node-bottom{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.node-bottom p{
+font-size:.82rem;
+opacity:.7;
+}
+
+.unread-badge{
+background:linear-gradient(135deg,#ff00cc,#00e5ff);
+color:black;
+font-weight:800;
+padding:3px 8px;
+border-radius:10px;
+font-size:.75rem;
+}
+
+.chat-workspace{
+margin-top:70px;
+display:flex;
+flex-direction:column;
+height:calc(100vh - 70px);
+}
+
+.workspace-header{
+height:88px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 24px;
+border-bottom:1px solid rgba(255,255,255,.06);
+backdrop-filter:blur(20px);
+}
+
+.active-user-profile{
+display:flex;
+align-items:center;
+gap:14px;
+}
+
+.active-user-info small{
+color:#00ff88;
+}
+
+.chat-actions{
+display:flex;
+gap:10px;
+}
+
+.call-btn{
+width:42px;
+height:42px;
+border-radius:14px;
+border:1px solid rgba(255,255,255,.08);
+background:rgba(255,255,255,.05);
+color:white;
+cursor:pointer;
+transition:.3s;
+}
+
+.call-btn:hover{
+background:linear-gradient(135deg,#ff00cc,#00e5ff);
+color:black;
+transform:scale(1.05);
+}
+
+.stories-row{
+display:flex;
+gap:14px;
+padding:14px 24px;
+overflow-x:auto;
+border-bottom:1px solid rgba(255,255,255,.05);
+}
+
+.story-card{
+min-width:70px;
+text-align:center;
+cursor:pointer;
+}
+
+.story-card img{
+width:64px;
+height:64px;
+border-radius:50%;
+padding:2px;
+background:linear-gradient(135deg,#ff00cc,#00e5ff);
+object-fit:cover;
+}
+
+.story-card p{
+font-size:.75rem;
+margin-top:6px;
+}
+
+.message-stream{
+flex:1;
+overflow-y:auto;
+padding:24px;
+display:flex;
+flex-direction:column;
+gap:14px;
+}
+
+.msg-row{
+display:flex;
+}
+
+.msg-row.me{
+justify-content:flex-end;
+}
+
+.bubble{
+max-width:70%;
+padding:14px 18px;
+border-radius:22px;
+font-size:.95rem;
+line-height:1.5;
+}
+
+.msg-row.me .bubble{
+background:linear-gradient(135deg,#ff00cc,#00e5ff);
+color:black;
+font-weight:700;
+}
+
+.msg-row.them .bubble{
+background:rgba(255,255,255,.06);
+border:1px solid rgba(255,255,255,.08);
+}
+
+.bubble-time{
+display:block;
+font-size:.7rem;
+margin-top:6px;
+opacity:.6;
+text-align:right;
+}
+
+.workspace-footer{
+padding:18px 24px;
+border-top:1px solid rgba(255,255,255,.06);
+backdrop-filter:blur(20px);
+}
+
+.input-bar{
+display:flex;
+align-items:center;
+gap:12px;
+background:rgba(255,255,255,.04);
+border:1px solid rgba(255,255,255,.08);
+border-radius:22px;
+padding:10px 16px;
+}
+
+.input-bar input{
+flex:1;
+background:transparent;
+border:none;
+outline:none;
+color:white;
+font-size:1rem;
+}
+
+.send-btn{
+padding:12px 22px;
+border:none;
+border-radius:16px;
+background:linear-gradient(135deg,#ff00cc,#00e5ff);
+color:black;
+font-weight:800;
+font-family:'Orbitron',sans-serif;
+cursor:pointer;
+}
+
+.mobile-nav{
+position:fixed;
+bottom:18px;
+left:50%;
+transform:translateX(-50%);
+width:calc(100% - 30px);
+max-width:480px;
+height:68px;
+border-radius:24px;
+background:rgba(15,15,15,.85);
+border:1px solid rgba(255,255,255,.08);
+backdrop-filter:blur(20px);
+display:flex;
+justify-content:space-around;
+align-items:center;
+z-index:999;
+}
+
+.mobile-nav a{
+text-decoration:none;
+color:white;
+font-size:24px;
+transition:.3s;
+}
+
+.mobile-nav a:hover{
+color:#00e5ff;
+transform:translateY(-3px);
+}
+
+.story-modal{
+position:fixed;
+inset:0;
+display:none;
+align-items:center;
+justify-content:center;
+background:rgba(0,0,0,.95);
+z-index:5000;
+}
+
+.story-modal.active{
+display:flex;
+}
+
+.story-content{
+width:90%;
+max-width:400px;
+text-align:center;
+}
+
+.story-content img{
+width:100%;
+max-height:80vh;
+object-fit:cover;
+border-radius:24px;
+}
+
+.story-content h3{
+margin-top:16px;
+}
+
+.close-story{
+position:absolute;
+top:20px;
+right:20px;
+width:44px;
+height:44px;
+border:none;
+border-radius:50%;
+background:rgba(255,255,255,.15);
+color:white;
+cursor:pointer;
+font-size:18px;
+}
+
+@media(max-width:900px){
+body{
+grid-template-columns:1fr;
+}
+
+.inbox-panel{
+display:none;
+}
+}
+
+</style>
+
+</head>
+<body>
+
+<header class="topbar">
+<div class="logo">VYRA</div>
+
+<div class="topbar-actions">
+<button class="nav-btn">🏠</button>
+<button class="nav-btn">💬</button>
+<button class="nav-btn">🔍</button>
+<button class="nav-btn">❤️</button>
+<button class="nav-btn">
+🔔
+<span class="notify-dot"></span>
+</button>
+</div>
+</header>
+
+<div class="inbox-panel">
+<div class="inbox-header">
+<h1>MESSAGES</h1>
+<input class="search-box" placeholder="Search chats...">
+</div>
+
+<div class="conversation-list" id="conversationList"></div>
+</div>
+
+<div class="chat-workspace">
+
+<div class="stories-row">
+<div class="story-card" onclick="openStory('https://images.unsplash.com/photo-1540959733332-eab4deceeaf7?q=80&w=1200','Tokyo Nights')">
+<img src="https://images.unsplash.com/photo-1540959733332-eab4deceeaf7?q=80&w=300">
+<p>Tokyo</p>
+</div>
+
+<div class="story-card" onclick="openStory('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200','Cyber Grid')">
+<img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=300">
+<p>Cyber</p>
+</div>
+
+<div class="story-card" onclick="openStory('https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=1200','Neon City')">
+<img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=300">
+<p>Neon</p>
+</div>
+
+<div class="story-card" onclick="openStory('https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1200','Creators')">
+<img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=300">
+<p>Zuri</p>
+</div>
+</div>
+
+<div class="workspace-header">
+<div class="active-user-profile" id="activeProfileHeader"></div>
+
+<div class="chat-actions">
+<button class="call-btn">📞</button>
+<button class="call-btn">🎥</button>
+</div>
+</div>
+
+<div class="message-stream" id="messageStream"></div>
+
+<div class="workspace-footer">
+<div class="input-bar">
+<input id="chatInput" placeholder="Send message...">
+<button class="send-btn" id="sendBtn">SEND</button>
+</div>
+</div>
+</div>
+
+<nav class="mobile-nav">
+<a href="home.html">🏠</a>
+<a href="chat.html">💬</a>
+<a href="reels.html">▶</a>
+<a href="search.html">🔍</a>
+<a href="settings.html">⚙</a>
+</nav>
+
+<script src="nav.js"></script>
+
+<div id="storyModal" class="story-modal">
+<button class="close-story" onclick="closeStory()">✕</button>
+<div class="story-content">
+<img id="storyImage" src="">
+<h3 id="storyUsername"></h3>
+</div>
+</div>
+
+<script>
+const chatDatabase={
+
+nova:{
+id:'nova',
+name:'Nova Vision',
+avatar:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=300',
+status:'online',
+statusLabel:'Online',
+unread:3,
+history:[
+{sender:'them',text:'The livestream feature is now active 🚀',time:'09:10'},
+{sender:'me',text:'Perfect. Push the update globally.',time:'09:11'}
+]
+},
+
+zuri:{
+id:'zuri',
+name:'Zuri Tech',
+avatar:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=300',
+status:'online',
+statusLabel:'Typing...',
+unread:1,
+history:[
+{sender:'them',text:'The UI animations feel insane 🔥',time:'10:44'}
+]
+},
+
+mia:{
+id:'mia',
+name:'Mia Carter',
+avatar:'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=300',
+status:'online',
+statusLabel:'Online',
+unread:5,
+history:[
+{sender:'them',text:'People are joining the app rapidly.',time:'08:20'}
+]
+},
+
+ryan:{
+id:'ryan',
+name:'Ryan Neo',
+avatar:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=300',
+status:'offline',
+statusLabel:'Offline',
+unread:0,
+history:[
+{sender:'them',text:'The servers are stable now.',time:'Yesterday'}
+]
+}
+
+};
+
+let currentActiveId='nova';
+
+function renderDirectory(){
+const container=document.getElementById('conversationList');
+container.innerHTML='';
+
+Object.values(chatDatabase).forEach(node=>{
+const last=node.history[node.history.length-1];
+
+const div=document.createElement('div');
+div.className=`conversation-node ${node.id===currentActiveId?'active':''}`;
+
+div.onclick=()=>selectChat(node.id);
+
+div.innerHTML=`
+<div class="avatar-container">
+<div class="avatar" style="background-image:url('${node.avatar}')"></div>
+<div class="status-dot ${node.status==='offline'?'offline':''}"></div>
+</div>
+
+<div class="node-meta">
+<div class="node-top">
+<h4>${node.name}</h4>
+<span class="time">${last.time}</span>
+</div>
+
+<div class="node-bottom">
+<p>${last.text}</p>
+${node.unread>0?`<span class="unread-badge">${node.unread}</span>`:''}
+</div>
+</div>
+`;
+
+container.appendChild(div);
+});
+}
+
+function loadWorkspace(){
+const active=chatDatabase[currentActiveId];
+
+const header=document.getElementById('activeProfileHeader');
+header.innerHTML=`
+<div class="avatar-container">
+<div class="avatar" style="background-image:url('${active.avatar}')"></div>
+<div class="status-dot ${active.status==='offline'?'offline':''}"></div>
+</div>
+
+<div class="active-user-info">
+<h3>${active.name}</h3>
+<small>${active.statusLabel}</small>
+</div>
+`;
+
+const stream=document.getElementById('messageStream');
+stream.innerHTML='';
+
+active.history.forEach(msg=>{
+const row=document.createElement('div');
+row.className=`msg-row ${msg.sender}`;
+row.innerHTML=`
+<div class="bubble">
+${msg.text}
+<span class="bubble-time">${msg.time}</span>
+</div>
+`;
+stream.appendChild(row);
+});
+
+stream.scrollTop=stream.scrollHeight;
+}
+
+function selectChat(id){
+currentActiveId=id;
+chatDatabase[id].unread=0;
+renderDirectory();
+loadWorkspace();
+}
+
+function sendMessage(){
+const input=document.getElementById('chatInput');
+const text=input.value.trim();
+
+if(!text)return;
+
+const active=chatDatabase[currentActiveId];
+
+active.history.push({
+sender:'me',
+text:text,
+time:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})
+});
+
+input.value='';
+loadWorkspace();
+renderDirectory();
+
+setTimeout(()=>{
+active.history.push({
+sender:'them',
+text:'Message received successfully ✨',
+time:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})
+});
+
+loadWorkspace();
+renderDirectory();
+},1200);
+}
+
+function openStory(image,user){
+document.getElementById('storyImage').src=image;
+document.getElementById('storyUsername').innerText=user;
+document.getElementById('storyModal').classList.add('active');
+}
+
+function closeStory(){
+document.getElementById('storyModal').classList.remove('active');
+}
+
+renderDirectory();
+loadWorkspace();
+
+document.getElementById('sendBtn').addEventListener('click',sendMessage);
+
+document.getElementById('chatInput').addEventListener('keypress',e=>{
+if(e.key==='Enter')sendMessage();
+});
+
+</script>
+
+</body>
+</html>
