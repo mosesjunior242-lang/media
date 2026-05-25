@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -85,6 +84,10 @@ background:rgba(255,255,255,.04);
 color:white;
 cursor:pointer;
 font-size:18px;
+display:flex;
+align-items:center;
+justify-content:center;
+text-decoration:none;
 position:relative;
 transition:.3s;
 }
@@ -219,6 +222,10 @@ align-items:center;
 .node-bottom p{
 font-size:.82rem;
 opacity:.7;
+overflow:hidden;
+text-overflow:ellipsis;
+white-space:nowrap;
+max-width:200px;
 }
 
 .unread-badge{
@@ -466,14 +473,11 @@ font-size:18px;
 body{
 grid-template-columns:1fr;
 }
-
 .inbox-panel{
 display:none;
 }
 }
-
 </style>
-
 </head>
 <body>
 
@@ -481,14 +485,14 @@ display:none;
 <div class="logo">VYRA</div>
 
 <div class="topbar-actions">
-<button class="nav-btn">🏠</button>
-<button class="nav-btn">💬</button>
-<button class="nav-btn">🔍</button>
-<button class="nav-btn">❤️</button>
-<button class="nav-btn">
+<a href="home.html" class="nav-btn">🏠</a>
+<a href="chat.html" class="nav-btn">💬</a>
+<a href="search.html" class="nav-btn">🔍</a>
+<a href="reels.html" class="nav-btn">❤️</a>
+<a href="notifications.html" class="nav-btn">
 🔔
 <span class="notify-dot"></span>
-</button>
+</a>
 </div>
 </header>
 
@@ -502,7 +506,6 @@ display:none;
 </div>
 
 <div class="chat-workspace">
-
 <div class="stories-row">
 <div class="story-card" onclick="openStory('https://images.unsplash.com/photo-1540959733332-eab4deceeaf7?q=80&w=1200','Tokyo Nights')">
 <img src="https://images.unsplash.com/photo-1540959733332-eab4deceeaf7?q=80&w=300">
@@ -552,8 +555,6 @@ display:none;
 <a href="settings.html">⚙</a>
 </nav>
 
-<script src="nav.js"></script>
-
 <div id="storyModal" class="story-modal">
 <button class="close-story" onclick="closeStory()">✕</button>
 <div class="story-content">
@@ -564,7 +565,6 @@ display:none;
 
 <script>
 const chatDatabase={
-
 nova:{
 id:'nova',
 name:'Nova Vision',
@@ -613,7 +613,6 @@ history:[
 {sender:'them',text:'The servers are stable now.',time:'Yesterday'}
 ]
 }
-
 };
 
 let currentActiveId='nova';
@@ -734,6 +733,7 @@ function closeStory(){
 document.getElementById('storyModal').classList.remove('active');
 }
 
+// Initial Run
 renderDirectory();
 loadWorkspace();
 
@@ -742,7 +742,6 @@ document.getElementById('sendBtn').addEventListener('click',sendMessage);
 document.getElementById('chatInput').addEventListener('keypress',e=>{
 if(e.key==='Enter')sendMessage();
 });
-
 </script>
 
 </body>
